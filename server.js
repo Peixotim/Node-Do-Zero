@@ -1,11 +1,22 @@
-import {createServer} from 'node:http';
+import {fastify} from 'fastify';
+import { DatabaseMemory } from './database-memory.js';
 
 
-const server = createServer((request,response) => {
-    response.write("Hello World"); 
-    response.end(); //Aqui termina o carregamento infinito
+const server = fastify();
+server.get('/videos', () => {
+    return 'Listando os Videos ...';
+})
+server.post('/videos', () =>{
+    return 'Criando um Video ...';
 })
 
+server.delete('/videos/:id' , () =>{
+    return 'Deletando um Video ...';
+})
+server.put('/videos/:id' , () =>{
+    return 'Atualizando um Dado ...';
+})
 
-
-server.listen(8080); //Porta do server
+server.listen({
+    port:8080
+})
