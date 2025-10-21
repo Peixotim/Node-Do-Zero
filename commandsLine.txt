@@ -1,0 +1,2 @@
+Criar o arquivo do package.json (npm init -y)
+Iniciar o arquivo com atualizações "automaticas" (node --watch server.js)
